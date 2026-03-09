@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Motion Dashboard & History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background: #f4f7f6; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 400px; margin-bottom: 30px; transition: 0.5s; border-top: 10px solid #ccc; }
+        
+        /* สไตล์สถานะการ์ดหลัก */
+        .detected { border-top-color: #ff4757; background: #fff5f5; color: #ff4757; }
+        .normal { border-top-color: #2ed573; background: #f5fff8; color: #2ed573; }
+
+        /* สไตล์ตารางประวัติ */
+        .history-container { width: 100%; max-width: 700px; background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #eee; }
+        th { color: #666; font-weight: 600; background: #fafafa; }
+        
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.95em; }
+        .status-tag { padding: 4px 10px; border-radius: 6px; font-size: 0.85em; font-weight: bold; }
+        .tag-detected { background: #ffe0e0; color: #ff4757; }
+        .tag-normal { background: #e0ffe8; color: #2ed573; }
+    </style>
+</head>
+<body>
+
+    <div id="statusCard" class="card">
+        <h2 id="statusText">กำลังรอข้อมูล...</h2>
+        <p id="timeInfo" class="mono">--/--/---- --:--:--</p>
+        <small id="deviceName" style="color: #999;"></small>
+    </div>
+
+    <div class="history-container">
+        <h3>📜 ประวัติการตรวจจับย้อนหลัง</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>วันที่</th>
+                    <th>เวลา</th>
+                    <th>สถานะ</th>
+                    <th>อุปกรณ์</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function updateDashboard() {
+            try {
+                // 1. อัปเดตข้อมูลสถานะล่าสุด (Card)
+                const resLatest = await fetch('/api/latest');
+                const latest = await resLatest.json();
+                
+                const card = document.getElementById('statusCard');
+                const stText = document.getElementById('statusText');
+                
+                stText.innerText = latest.status;
+                document.getElementById('timeInfo').innerText = latest.date + " " + latest.time;
+                document.getElementById('deviceName').innerText = "Device ID: " + latest.device;
+
+                if(latest.status === "Motion Detected") {
+                    card.className = "card detected";
+                } else {
+                    card.className = "card normal";
+                }
+
+                // 2. อัปเดตตารางประวัติย้อนหลัง (History Table)
+                const resHistory = await fetch('/api/history');
+                const historyData = await resHistory.json();
+                const tbody = document.getElementById('historyBody');
+                
+                tbody.innerHTML = historyData.map(item => `
+                    <tr>
+                        <td class="mono">${item.date}</td>
+                        <td class="mono">${item.time}</td>
+                        <td>
+                            <span class="status-tag ${item.status === 'Motion Detected' ? 'tag-detected' : 'tag-normal'}">
+                                ${item.status === 'Motion Detected' ? 'ตรวจพบ' : 'ปกติ'}
+                            </span>
+                        </td>
+                        <td>${item.device}</td>
+                    </tr>
+                `).join('');
+
+            } catch (e) { 
+                console.error("Connection Error:", e); 
+            }
+        }
+
+        // ตั้งเวลาให้ดึงข้อมูลใหม่ทุกๆ 1 วินาที
+        setInterval(updateDashboard, 1000);
+        // เรียกครั้งแรกทันทีที่โหลดหน้าจอ
+        updateDashboard();
+    </script>
+</body>
+</html>
