@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Sale - Tiap.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #8B7EFA; --bg: #F8F9FA; --text: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg); display: flex; justify-content: center; }
+        .mobile-container { width: 100%; max-width: 430px; background: white; min-height: 100vh; text-align: center; padding: 50px 20px;}
+        .header { padding: 15px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #EEE; position: absolute; top: 0; left: 0; right: 0; background: white; z-index: 10; }
+        .back-btn { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; justify-content: center; }
+        .header-title { font-weight: 600; font-size: 16px; flex-grow: 1; text-align: center; margin-right: 20px;}
+
+        /* Lucide Global styling */
+        .lucide {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+            display: inline-block;
+            vertical-align: middle;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s, fill 0.2s;
+        }
+        .back-btn .lucide {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <a href="{% url 'dashboard' %}" class="back-btn"><i data-lucide="arrow-left"></i></a>
+            <div class="header-title" style="display: flex; align-items: center; justify-content: center; gap: 8px;">Flash Sale <i data-lucide="zap" style="color: #FFB020; fill: #FFB020; width: 18px; height: 18px;"></i></div>
+        </div>
+        <div style="margin-top: 120px;">
+            <i data-lucide="zap" style="color: #FFB020; fill: #FFB020; width: 80px; height: 80px; animation: pulse 2s infinite ease-in-out;"></i>
+        </div>
+        <h2 style="margin-top: 20px;">Flash Sale (หน้าตัวอย่าง)</h2>
+        <p style="color: #888; margin-top: 10px;">หน้านี้จะใช้สำหรับแสดงสินค้าลดราคาด่วน</p>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

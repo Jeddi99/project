@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มสินค้าใหม่ - Tiap.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B7EFA;
+            --primary-gradient: linear-gradient(135deg, #8B7EFA 0%, #A296FB 100%);
+            --bg: #F4F5F9;
+            --text: #2C2C3A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; }
+        .page { width: 100%; max-width: 480px; min-height: 100vh; background: var(--bg); }
+
+        .header {
+            background: var(--primary-gradient);
+            padding: 22px 24px 45px;
+            border-radius: 0 0 24px 24px;
+            color: white;
+        }
+        .header-top { display: flex; align-items: center; gap: 14px; }
+        .back-btn { color: white; text-decoration: none; display: inline-flex; align-items: center; }
+        .header h1 { font-size: 20px; font-weight: 700; }
+        .header p { font-size: 13px; opacity: .85; margin-top: 6px; }
+
+        .card {
+            background: white;
+            margin: -28px 20px 24px;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 6px 24px rgba(139, 126, 250, .13);
+        }
+        .field { margin-bottom: 18px; }
+        .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+        .field .hint { font-weight: 400; color: #999; font-size: 11px; }
+        .field input, .field select {
+            width: 100%; padding: 12px 14px; font-size: 14px;
+            border: 1px solid #E3E1F5; border-radius: 11px; background: #FBFBFE;
+            color: var(--text);
+        }
+        .field input:focus, .field select:focus { outline: none; border-color: var(--primary); background: white; }
+
+        .btn-submit {
+            width: 100%; padding: 14px; margin-top: 6px;
+            background: var(--primary-gradient); color: white;
+            font-size: 15px; font-weight: 600; border: none; border-radius: 12px; cursor: pointer;
+        }
+        .btn-submit:hover { opacity: .92; }
+        .btn-cancel {
+            display: block; text-align: center; margin-top: 12px;
+            font-size: 13px; color: #888; text-decoration: none;
+        }
+        .note {
+            margin: 0 20px 40px; padding: 14px 16px;
+            background: #F5F3FF; border: 1px solid #E0D4FF; border-radius: 12px;
+            font-size: 12px; color: #6B5FCF; line-height: 1.6;
+        }
+
+        @media (min-width: 768px) {
+            .page { max-width: 1200px; }
+            .header { padding: 30px 40px 55px; border-radius: 0 0 28px 28px; }
+            .header h1 { font-size: 26px; }
+            .card { max-width: 640px; margin: -34px auto 24px; padding: 32px; }
+            .note { max-width: 640px; margin: 0 auto 50px; }
+        }
+
+        .lucide { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="header-top">
+                <a href="{% url 'dashboard' %}" class="back-btn"><i data-lucide="arrow-left"></i></a>
+                <h1>เพิ่มสินค้าใหม่</h1>
+            </div>
+            <p>กรอกข้อมูลแล้วกดบันทึก สินค้าจะไปโผล่ในหน้าแรกทันที</p>
+        </div>
+
+        <form class="card" method="post" action="{% url 'add_product' %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="name">ชื่อสินค้า</label>
+                <input type="text" id="name" name="name" placeholder="เช่น iPhone 16 Pro Max (256GB)" required>
+            </div>
+
+            <div class="field">
+                <label for="official_price">ราคาจากเว็บทางการ (บาท)</label>
+                <input type="number" id="official_price" name="official_price" step="0.01" min="0" placeholder="48900" required>
+            </div>
+
+            <div class="field">
+                <label for="product_brand">แบรนด์</label>
+                <select id="product_brand" name="product_brand">
+                    <option value="">— ไม่ระบุ —</option>
+                    {% for brand in brands %}
+                    <option value="{{ brand.id }}">{{ brand.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="product_category">หมวดหมู่</label>
+                <select id="product_category" name="product_category">
+                    <option value="">— ไม่ระบุ —</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.icon_emoji }} {{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="image_url">ลิงก์รูปภาพ <span class="hint">(ไม่ใส่ก็ได้ ระบบจะสุ่มรูปให้)</span></label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn-submit">บันทึกสินค้า</button>
+            <a href="{% url 'dashboard' %}" class="btn-cancel">ยกเลิก</a>
+        </form>
+
+        <div class="note">
+            ช่องสรุปสเปก ข้อดี-ข้อเสีย และสรุปรีวิว ไม่ต้องกรอก — <strong>Product.save()</strong> จะเติมให้อัตโนมัติตอนบันทึก
+            (เรียก Gemini เมื่อเปิด <code>AI_ENABLED</code> ถ้าปิดอยู่จะใช้ข้อความสำรองภาษาไทยทันที)
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Tiap.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #8B7EFA; --bg: #F8F9FA; --text: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg); display: flex; justify-content: center; }
+        
+        .mobile-container {
+            width: 100%; max-width: 430px; background: white; height: 100vh; position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+        }
+
+        .header { padding: 15px 20px; background: var(--primary); color: white; display: flex; align-items: center; gap: 15px; }
+        .back-btn { font-size: 20px; text-decoration: none; color: white; }
+        .header-title { font-weight: 600; font-size: 16px; flex-grow: 1; text-align: center; margin-right: 20px; display: flex; align-items: center; justify-content: center; gap: 8px;}
+
+        .chat-area { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: #F5F5F9; }
+        
+        .msg-ai { display: flex; gap: 10px; max-width: 85%; }
+        .ai-avatar { width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 18px; flex-shrink: 0;}
+        .msg-ai-bubble { background: white; padding: 12px 15px; border-radius: 15px; border-top-left-radius: 0; font-size: 14px; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.05); line-height: 1.5;}
+        
+        .msg-user { display: flex; justify-content: flex-end; max-width: 100%; }
+        .msg-user-bubble { background: var(--primary); color: white; padding: 12px 15px; border-radius: 15px; border-top-right-radius: 0; font-size: 14px; max-width: 85%; box-shadow: 0 1px 3px rgba(0,0,0,0.1);}
+
+        .chat-input-area { padding: 15px; background: white; border-top: 1px solid #EEE; display: flex; gap: 10px; align-items: center;}
+        .chat-input { flex-grow: 1; background: #F5F5F5; border: none; padding: 12px 15px; border-radius: 20px; outline: none; font-size: 14px; }
+        .send-btn { width: 40px; height: 40px; background: var(--primary); color: white; border: none; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
+        .send-btn:hover { transform: scale(1.05); background-color: #6A5AE0; }
+
+        /* Lucide Global styling */
+        .lucide {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+            display: inline-block;
+            vertical-align: middle;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s, fill 0.2s;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-btn .lucide {
+            width: 20px;
+            height: 20px;
+        }
+        .send-btn .lucide {
+            width: 18px;
+            height: 18px;
+        }
+        .ai-avatar .lucide {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <a href="{% url 'dashboard' %}" class="back-btn"><i data-lucide="arrow-left"></i></a>
+            <div class="header-title" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="bot"></i> ผู้ช่วย AI อัจฉริยะ</div>
+        </div>
+
+        <div class="chat-area">
+            <div class="msg-ai">
+                <div class="ai-avatar"><i data-lucide="bot"></i></div>
+                <div class="msg-ai-bubble">สวัสดีครับ! ผมคือผู้ช่วย AI จาก Tiap.AI ให้ผมช่วยหาสินค้า เปรียบเทียบราคา หรือเช็กร้านค้าให้คุณดีไหมครับ?</div>
+            </div>
+            
+            <div class="msg-user">
+                <div class="msg-user-bubble">อยากได้รองเท้าผ้าใบสีขาว งบไม่เกิน 500 บาท มีร้านไหนแนะนำบ้างคะ?</div>
+            </div>
+            
+            <div class="msg-ai">
+                <div class="ai-avatar"><i data-lucide="bot"></i></div>
+                <div class="msg-ai-bubble">
+                    ผมสแกนหารองเท้าผ้าใบสีขาว งบไม่เกิน 500 บาทให้แล้วครับ! เจอร้านที่น่าเชื่อถือ 3 ร้าน:<br><br>
+                    1. <b>ร้าน Sneakers.BKK (Shopee)</b> - ราคา 450฿ (Trust Score 95%)<br>
+                    2. <b>ร้าน Official Store (Lazada)</b> - ราคา 490฿ (Trust Score 100%)<br>
+                    3. <b>ร้าน FashionHub (TikTok)</b> - ราคา 399฿ (Trust Score 82%)<br><br>
+                    แนะนำร้านที่ 1 ครับ เพราะรีวิวดีและคุ้มค่าที่สุด อยากดูรูปรองเท้าไหมครับ?
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" placeholder="พิมพ์ข้อความที่นี่...">
+            <button class="send-btn"><i data-lucide="send"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

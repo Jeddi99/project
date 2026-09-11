@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Brands - Tiap.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #8B7EFA; --bg: #F8F9FA; --text: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg); display: flex; justify-content: center; }
+        .mobile-container { width: 100%; max-width: 430px; background: white; min-height: 100vh; text-align: center; padding: 50px 20px;}
+        .header { padding: 15px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #EEE; position: absolute; top: 0; left: 0; right: 0; background: white; z-index: 10; }
+        .back-btn { font-size: 20px; text-decoration: none; color: var(--text); }
+        .header-title { font-weight: 600; font-size: 16px; flex-grow: 1; text-align: center; margin-right: 20px;}
+        /* Desktop Responsive */
+        @media (min-width: 768px) {
+            body { background-color: #F0F2F5; }
+            .mobile-container {
+                max-width: 1200px;
+                border-radius: 12px;
+                margin-top: 20px;
+                margin-bottom: 20px;
+                min-height: calc(100vh - 40px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            }
+            .header {
+                border-radius: 12px 12px 20px 20px;
+                padding: 20px 40px;
+            }
+        }
+
+        /* Lucide Global styling */
+        .lucide {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+            display: inline-block;
+            vertical-align: middle;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s, fill 0.2s;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-btn .lucide {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <a href="{% url 'dashboard' %}" class="back-btn"><i data-lucide="arrow-left"></i></a>
+            <div class="header-title" style="display: flex; align-items: center; justify-content: center; gap: 8px;">แบรนด์ดัง <i data-lucide="award" style="color: #8B7EFA; width: 18px; height: 18px;"></i></div>
+        </div>
+        
+        <div style="margin-top: 80px; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            {% for brand in brands %}
+            <a href="{% url 'dashboard' %}?q={{ brand.name|urlencode }}" style="text-decoration: none; color: inherit; display: block; background: white; border: 1px solid #EEE; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: transform 0.2s, border-color 0.2s; border: 1px solid #EEE;" onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='var(--primary)';" onmouseout="this.style.transform='none'; this.style.borderColor='#EEE';">
+                <div style="height: 80px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px;">
+                    {% if brand.logo_url %}
+                    <img src="{{ brand.logo_url }}" alt="{{ brand.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    {% else %}
+                    <i data-lucide="building-2" style="width: 40px; height: 40px; color: var(--primary);"></i>
+                    {% endif %}
+                </div>
+                <div style="font-weight: 600; font-size: 14px; color: var(--text);">{{ brand.name }}</div>
+            </a>
+            {% empty %}
+            <div style="grid-column: 1 / -1; color: #888; text-align: center; padding: 40px;">
+                ยังไม่มีข้อมูลแบรนด์ กรุณาเพิ่มแบรนด์ในระบบ Admin
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

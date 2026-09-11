@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tiap.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { display: flex; height: 100vh; background-color: #f8f9fa; }
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #8B7EFA 0%, #6A5AE0 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .left-panel h1 { font-size: 48px; margin-bottom: 20px; font-weight: 700; }
+        .left-panel p { font-size: 18px; opacity: 0.9; }
+        
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            padding: 40px;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-box h2 { font-size: 28px; font-weight: 600; color: #333; margin-bottom: 30px; }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; color: #555; font-size: 14px; font-weight: 500; }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: #8B7EFA; }
+        
+        .options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; font-size: 14px; }
+        .options a { color: #8B7EFA; text-decoration: none; font-weight: 500; }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: #8B7EFA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 20px;
+        }
+        .btn-primary:hover { background: #6A5AE0; }
+        
+        .divider {
+            text-align: center; margin-bottom: 20px; position: relative;
+        }
+        .divider::before {
+            content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #eee; z-index: 1;
+        }
+        .divider span {
+            background: white; padding: 0 15px; color: #888; font-size: 12px; position: relative; z-index: 2;
+        }
+        
+        .social-login { display: flex; gap: 10px; }
+        .btn-social {
+            flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: white;
+            cursor: pointer; font-weight: 500; display: flex; justify-content: center; align-items: center; gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-social:hover { background: #f5f5f5; }
+        
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .left-panel { flex: none; padding: 60px 20px; }
+        }
+        
+        /* Input Wrapper with icons */
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper .lucide {
+            position: absolute;
+            left: 12px;
+            color: #9094A6;
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+            stroke-width: 1.5;
+        }
+        .input-wrapper input {
+            padding-left: 40px !important;
+        }
+        .social-icon {
+            flex-shrink: 0;
+        }
+    </style>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="left-panel">
+        <h1>Tiap.AI</h1>
+        <p>เปรียบเทียบราคา ค้นหาสินค้าที่ใช่ ในราคาที่คุ้มค่าที่สุด</p>
+    </div>
+    <div class="right-panel">
+        <div class="login-box">
+            <h2>เข้าสู่ระบบ</h2>
+            <form action="{% url 'dashboard' %}">
+                <div class="input-group">
+                    <label>อีเมล</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="mail"></i>
+                        <input type="email" placeholder="example@email.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>รหัสผ่าน</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="options">
+                    <label><input type="checkbox"> จดจำการเข้าสู่ระบบ</label>
+                    <a href="#">ลืมรหัสผ่าน?</a>
+                </div>
+                <button type="submit" class="btn-primary">เข้าสู่ระบบ</button>
+            </form>
+            
+            <div class="divider"><span>หรือเข้าสู่ระบบด้วย</span></div>
+            
+            <div class="social-login">
+                <button class="btn-social">
+                    <svg class="social-icon" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+                    </svg>
+                    <span>Facebook</span>
+                </button>
+                <button class="btn-social">
+                    <svg class="social-icon" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; font-size: 14px; color: #666;">
+                ยังไม่มีบัญชี? <a href="#" style="color: #8B7EFA; text-decoration: none; font-weight: 600;">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
